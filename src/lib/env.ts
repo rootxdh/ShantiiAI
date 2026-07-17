@@ -12,8 +12,12 @@ const envSchema = z.object({
   DATABASE_URL: z.string().url(),
   REDIS_URL: z.string().url(),
 
-  // Claude API (M4+)
+  // LLM provider (M4+) — Anthropic primary; mock keyword extractor when no key
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  ANTHROPIC_MODEL: z.string().min(1).default("claude-sonnet-5"),
+  OPENAI_API_KEY: z.string().min(1).optional(),
+  OPENAI_MODEL: z.string().min(1).default("gpt-4o-mini"),
+  LLM_PROVIDER: z.enum(["anthropic", "openai", "mock"]).optional(),
 
   // Auth.js (M2+)
   AUTH_SECRET: z.string().min(1).optional(),

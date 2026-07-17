@@ -90,6 +90,23 @@ const en = {
       "Chat-based yoga guidance is coming next. Your profile ensures every suggestion is filtered for your safety.",
     signOut: "Sign out",
   },
+  escalation: {
+    // Wrapper lines around the rule's own message (rule messages are authored
+    // per-rule in the admin panel)
+    seeDoctorPrefix: "Before we suggest anything, one important note:",
+    urgentPrefix: "⚠️ This needs prompt medical attention:",
+    blockPrefix: "⚠️ We can't offer yoga suggestions for this:",
+    seeDoctorSuffix:
+      "Once a doctor has cleared you, we'd be glad to support your practice.",
+    disclaimer: "ShantiiAI supports wellbeing; it does not replace medical care.",
+  },
+  extract: {
+    clarify:
+      "Just to make sure we point you to the right routine — which of these sounds closest to what you're experiencing?",
+    unsupported:
+      "We don't have a vetted routine for that yet — we only suggest practices our therapists have reviewed. Right now we can support:",
+    unsupportedFooter: "If one of these fits, tell us more about it.",
+  },
 };
 
 export type Dict = typeof en;
@@ -178,6 +195,21 @@ const hi: Dict = {
     comingSoon:
       "चैट आधारित योग मार्गदर्शन जल्द आ रहा है। आपकी प्रोफ़ाइल हर सुझाव को आपकी सुरक्षा के लिए फ़िल्टर करती है।",
     signOut: "साइन आउट",
+  },
+  escalation: {
+    seeDoctorPrefix: "कुछ भी सुझाने से पहले, एक ज़रूरी बात:",
+    urgentPrefix: "⚠️ इसमें शीघ्र चिकित्सा सहायता की आवश्यकता है:",
+    blockPrefix: "⚠️ इसके लिए हम योग सुझाव नहीं दे सकते:",
+    seeDoctorSuffix:
+      "डॉक्टर की अनुमति मिलने के बाद, हम आपके अभ्यास में सहयोग करने के लिए तैयार हैं।",
+    disclaimer: "ShantiiAI सेहत को सहारा देता है; यह चिकित्सा का विकल्प नहीं है।",
+  },
+  extract: {
+    clarify:
+      "सही रूटीन तक पहुँचाने के लिए — इनमें से कौन सा आपकी स्थिति के सबसे करीब लगता है?",
+    unsupported:
+      "इसके लिए अभी हमारे पास विशेषज्ञ-समीक्षित रूटीन नहीं है — हम केवल वही सुझाते हैं जो हमारे थेरेपिस्ट ने जाँचा हो। अभी हम इनमें सहयोग कर सकते हैं:",
+    unsupportedFooter: "अगर इनमें से कोई मिलता-जुलता है, तो हमें और बताएं।",
   },
 };
 

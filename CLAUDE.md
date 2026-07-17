@@ -14,7 +14,9 @@ conversationally.
 - Next.js 14 (App Router, TypeScript), Tailwind + shadcn/ui
 - Prisma + PostgreSQL + pgvector (schema: `prisma/schema.prisma`)
 - Redis + BullMQ (ingestion pipeline, reminders)
-- Claude API (Sonnet) — extraction + grounded generation
+- LLM via provider abstraction (`src/lib/llm/`) — extraction + grounded
+  generation. Primary: Anthropic Claude (claude-sonnet-5, structured
+  outputs); OpenAI + keyword mock as config-only alternates.
 - Auth.js — phone/OTP primary, Google fallback
 - Razorpay Subscriptions (INR, GST invoicing, amounts in paise)
 - Cloudinary (asana images/video)

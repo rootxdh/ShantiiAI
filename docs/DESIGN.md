@@ -75,6 +75,12 @@ pregnancy (+ trimester). Writes `HealthProfile`. Consent checkbox
   intake attestation. NOTE: DPDP treats <18 as children (parental consent);
   get legal review before launch.
 - 2026-07-17: pnpm; commits pushed directly to main per milestone.
+- 2026-07-17/18: LLM provider = **Anthropic Claude** (claude-sonnet-5,
+  structured outputs for extraction). CEO supplied both Anthropic and OpenAI
+  keys; provider abstraction (`src/lib/llm/`) keeps OpenAI + keyword mock as
+  config-only alternates (LLM_PROVIDER env var).
+- 2026-07-17: Low-confidence extraction → clarifying question with button
+  options of closest conditions; below floor → "not supported yet" + list.
 
 ## Deferred decisions
 
