@@ -1,0 +1,188 @@
+// User-facing strings live here from day one (en + hi). UI language toggle
+// ships in a later milestone; components take a dict so wiring stays trivial.
+// SAFETY: copy must say "supports/complements", never "treats/cures".
+
+export type Lang = "en" | "hi";
+
+const en = {
+  brand: "ShantiiAI",
+  tagline: "Yoga guidance that supports your everyday health",
+  login: {
+    title: "Welcome to ShantiiAI",
+    phoneLabel: "Mobile number",
+    phonePlaceholder: "10-digit mobile number",
+    sendOtp: "Send OTP",
+    otpLabel: "Enter the 6-digit OTP",
+    otpSentTo: "OTP sent to",
+    verify: "Verify & continue",
+    resend: "Resend OTP",
+    changeNumber: "Change number",
+    errors: {
+      invalidPhone: "Please enter a valid 10-digit Indian mobile number.",
+      cooldown: "Please wait a few seconds before requesting another OTP.",
+      invalidOtp: "That OTP didn't match. Please try again.",
+      generic: "Something went wrong. Please try again.",
+    },
+  },
+  intake: {
+    title: "Tell us about yourself",
+    subtitle:
+      "60 seconds. This helps us keep every suggestion safe for your body.",
+    steps: { basics: "Basics", health: "Health", consent: "Consent" },
+    ageBand: "Your age group",
+    ageBands: {
+      UNDER_18: "13–17",
+      A18_30: "18–30",
+      A31_45: "31–45",
+      A46_60: "46–60",
+      ABOVE_60: "60+",
+    },
+    sex: "Sex (optional)",
+    sexes: {
+      MALE: "Male",
+      FEMALE: "Female",
+      OTHER: "Other",
+      PREFER_NOT_TO_SAY: "Prefer not to say",
+    },
+    experience: "Yoga experience",
+    experiences: {
+      BEGINNER: "Beginner",
+      INTERMEDIATE: "Intermediate",
+      ADVANCED: "Advanced",
+    },
+    injuries: "Any current injuries? (select all that apply)",
+    injuryAreas: {
+      NECK: "Neck",
+      SHOULDER: "Shoulder",
+      LOWER_BACK: "Lower back",
+      KNEE: "Knee",
+      WRIST: "Wrist",
+      HIP: "Hip",
+      ANKLE: "Ankle",
+    },
+    noInjuries: "None",
+    flags: "Do any of these apply to you?",
+    hypertension: "High blood pressure",
+    heartCondition: "Heart condition",
+    glaucoma: "Glaucoma (eye pressure)",
+    recentSurgery: "Surgery in the last 6 months",
+    surgeryNote: "What surgery? (briefly)",
+    pregnancy: "Currently pregnant",
+    trimester: "Trimester",
+    otherConditions: "Anything else we should know? (optional)",
+    age13Confirm: "I confirm I am 13 years of age or older.",
+    healthConsent:
+      "I consent to ShantiiAI processing my health information to personalise yoga suggestions. Yoga supports wellbeing; it does not replace medical care.",
+    back: "Back",
+    next: "Next",
+    submit: "Finish",
+    errors: {
+      ageBandRequired: "Please select your age group.",
+      trimesterRequired: "Please select your trimester.",
+      consentRequired: "Both confirmations are required to continue.",
+      generic: "Could not save. Please try again.",
+    },
+  },
+  dashboard: {
+    title: "Namaste",
+    intakeDone: "Your health profile is set up.",
+    comingSoon:
+      "Chat-based yoga guidance is coming next. Your profile ensures every suggestion is filtered for your safety.",
+    signOut: "Sign out",
+  },
+};
+
+export type Dict = typeof en;
+
+const hi: Dict = {
+  brand: "ShantiiAI",
+  tagline: "योग मार्गदर्शन जो आपके रोज़मर्रा के स्वास्थ्य को सहारा दे",
+  login: {
+    title: "ShantiiAI में आपका स्वागत है",
+    phoneLabel: "मोबाइल नंबर",
+    phonePlaceholder: "10 अंकों का मोबाइल नंबर",
+    sendOtp: "OTP भेजें",
+    otpLabel: "6 अंकों का OTP डालें",
+    otpSentTo: "OTP भेजा गया",
+    verify: "सत्यापित करें और आगे बढ़ें",
+    resend: "OTP दोबारा भेजें",
+    changeNumber: "नंबर बदलें",
+    errors: {
+      invalidPhone: "कृपया सही 10 अंकों का भारतीय मोबाइल नंबर डालें।",
+      cooldown: "कृपया दोबारा OTP माँगने से पहले कुछ सेकंड रुकें।",
+      invalidOtp: "OTP सही नहीं है। कृपया फिर से कोशिश करें।",
+      generic: "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
+    },
+  },
+  intake: {
+    title: "अपने बारे में बताएं",
+    subtitle: "सिर्फ़ 60 सेकंड। इससे हर सुझाव आपके शरीर के लिए सुरक्षित रहता है।",
+    steps: { basics: "मूल जानकारी", health: "स्वास्थ्य", consent: "सहमति" },
+    ageBand: "आपकी आयु",
+    ageBands: {
+      UNDER_18: "13–17",
+      A18_30: "18–30",
+      A31_45: "31–45",
+      A46_60: "46–60",
+      ABOVE_60: "60+",
+    },
+    sex: "लिंग (वैकल्पिक)",
+    sexes: {
+      MALE: "पुरुष",
+      FEMALE: "महिला",
+      OTHER: "अन्य",
+      PREFER_NOT_TO_SAY: "नहीं बताना चाहते",
+    },
+    experience: "योग का अनुभव",
+    experiences: {
+      BEGINNER: "शुरुआती",
+      INTERMEDIATE: "मध्यम",
+      ADVANCED: "उन्नत",
+    },
+    injuries: "कोई मौजूदा चोट? (जो लागू हों चुनें)",
+    injuryAreas: {
+      NECK: "गर्दन",
+      SHOULDER: "कंधा",
+      LOWER_BACK: "कमर",
+      KNEE: "घुटना",
+      WRIST: "कलाई",
+      HIP: "कूल्हा",
+      ANKLE: "टखना",
+    },
+    noInjuries: "कोई नहीं",
+    flags: "क्या इनमें से कुछ आप पर लागू होता है?",
+    hypertension: "उच्च रक्तचाप (हाई BP)",
+    heartCondition: "हृदय संबंधी समस्या",
+    glaucoma: "ग्लूकोमा (आँखों का दबाव)",
+    recentSurgery: "पिछले 6 महीनों में सर्जरी",
+    surgeryNote: "कौन सी सर्जरी? (संक्षेप में)",
+    pregnancy: "अभी गर्भवती हैं",
+    trimester: "तिमाही",
+    otherConditions: "और कुछ जो हमें पता होना चाहिए? (वैकल्पिक)",
+    age13Confirm: "मैं पुष्टि करता/करती हूँ कि मेरी आयु 13 वर्ष या अधिक है।",
+    healthConsent:
+      "मैं ShantiiAI को योग सुझाव व्यक्तिगत बनाने के लिए अपनी स्वास्थ्य जानकारी के उपयोग की सहमति देता/देती हूँ। योग सेहत को सहारा देता है; यह चिकित्सा का विकल्प नहीं है।",
+    back: "पीछे",
+    next: "आगे",
+    submit: "पूरा करें",
+    errors: {
+      ageBandRequired: "कृपया अपनी आयु चुनें।",
+      trimesterRequired: "कृपया तिमाही चुनें।",
+      consentRequired: "आगे बढ़ने के लिए दोनों पुष्टियाँ आवश्यक हैं।",
+      generic: "सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।",
+    },
+  },
+  dashboard: {
+    title: "नमस्ते",
+    intakeDone: "आपकी स्वास्थ्य प्रोफ़ाइल तैयार है।",
+    comingSoon:
+      "चैट आधारित योग मार्गदर्शन जल्द आ रहा है। आपकी प्रोफ़ाइल हर सुझाव को आपकी सुरक्षा के लिए फ़िल्टर करती है।",
+    signOut: "साइन आउट",
+  },
+};
+
+const dictionaries: Record<Lang, Dict> = { en, hi };
+
+export function getDictionary(lang: Lang = "en"): Dict {
+  return dictionaries[lang] ?? dictionaries.en;
+}

@@ -66,6 +66,16 @@ pregnancy (+ trimester). Writes `HealthProfile`. Consent checkbox
   "treats/cures". Global escalation for chest pain, suicidal ideation, pregnancy
   complications, post-surgical issues.
 
+## Decisions log
+
+- 2026-07-17: Brand name is **ShantiiAI** (app UI, consent copy, page titles).
+- 2026-07-17: OTP provider deferred; dev/staging use mock OTP (fixed code via
+  Redis-backed flow so prod swap is drop-in). Revisit before launch.
+- 2026-07-17: Age policy — no under-18 restriction; under-13 blocked via
+  intake attestation. NOTE: DPDP treats <18 as children (parental consent);
+  get legal review before launch.
+- 2026-07-17: pnpm; commits pushed directly to main per milestone.
+
 ## Deferred decisions
 
 - WhatsApp provider (Gupshup vs AiSensy vs Interakt) — Phase 3.
