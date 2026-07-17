@@ -5,9 +5,13 @@ docs/DESIGN.md for architecture, docs/ROADMAP.md for build order.
 
 ## Getting started
 
-1. `docker-compose up -d`
-2. Copy `.env.example` → `.env` and fill values
-3. Scaffold Next.js into this folder (or copy these files into a fresh
-   create-next-app), then:
-   `npm i prisma @prisma/client && npx prisma migrate dev`
-4. Start with ROADMAP.md → M1
+Requires Node 20+, pnpm, and Docker.
+
+1. `docker compose up -d` — Postgres (pgvector) + Redis
+2. Copy `.env.example` → `.env` (local defaults work as-is)
+3. `pnpm install`
+4. `pnpm db:migrate` — applies migrations (incl. `vector` extension)
+5. `pnpm db:seed` — loads `data/seed/*.json` as DRAFT content
+6. `pnpm dev` — http://localhost:3000
+
+Roadmap: docs/ROADMAP.md (M1 foundation ✅).
