@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build / misc
+dist/
+*.log
+.DS_Store
+
+# Prisma
+prisma/*.db

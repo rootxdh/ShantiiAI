@@ -1,0 +1,89 @@
+{
+  "_comment": "SAMPLE seed format — placeholder content for development only. Real protocols must be authored in-house and reviewed by a certified yoga therapist before publishing. Seed scripts must create everything as DRAFT.",
+  "asanas": [
+    {
+      "slug": "marjaryasana-bitilasana",
+      "name": "Marjaryasana-Bitilasana",
+      "englishName": "Cat-Cow Pose",
+      "hindiName": "मार्जरी आसन",
+      "category": "ASANA",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Come to hands and knees, wrists under shoulders, knees under hips.\n2. Inhale: drop belly, lift chest and tailbone (Cow).\n3. Exhale: round the spine, tuck chin and tailbone (Cat).\n4. Move slowly with breath.",
+      "breathingCues": "Inhale into Cow, exhale into Cat. 5–6 slow breaths per cycle.",
+      "contraindications": [
+        { "flag": "WRIST_INJURY", "note": "Practice on forearms instead" },
+        { "flag": "KNEE_INJURY", "note": "Pad the knees with a folded blanket" }
+      ]
+    },
+    {
+      "slug": "bhujangasana",
+      "name": "Bhujangasana",
+      "englishName": "Cobra Pose",
+      "hindiName": "भुजंगासन",
+      "category": "ASANA",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Lie on the belly, palms under shoulders.\n2. Inhale and gently lift the chest, keeping elbows soft and pelvis grounded.\n3. Keep shoulders away from ears; look slightly forward.\n4. Lower with exhale.",
+      "breathingCues": "Lift on inhale, hold with steady breath, lower on exhale.",
+      "contraindications": [
+        { "flag": "PREGNANCY", "note": "Avoid prone backbends in pregnancy" },
+        { "flag": "RECENT_SURGERY", "note": "Avoid after abdominal/spinal surgery" },
+        { "flag": "LOWER_BACK_INJURY", "note": "Only gentle lift; skip if pain radiates" }
+      ]
+    },
+    {
+      "slug": "shavasana",
+      "name": "Shavasana",
+      "englishName": "Corpse Pose",
+      "hindiName": "शवासन",
+      "category": "RELAXATION",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Lie on the back, arms relaxed by the sides, palms up.\n2. Close the eyes and release effort from the body.\n3. Breathe naturally, scanning the body from toes to head.",
+      "breathingCues": "Natural, effortless breath.",
+      "contraindications": []
+    }
+  ],
+  "condition": {
+    "slug": "lower-back-pain",
+    "name": "Lower Back Pain",
+    "nameHindi": "कमर दर्द",
+    "track": "MUSCULOSKELETAL",
+    "description": "Non-specific lower back pain and stiffness, commonly from prolonged sitting, weak core, or poor posture.",
+    "aliases": [
+      "kamar dard",
+      "kamar mein dard",
+      "back pain",
+      "back ache",
+      "lower back",
+      "lumbar pain",
+      "peeth dard"
+    ]
+  },
+  "redFlags": [
+    {
+      "name": "Radiating numbness or weakness in legs",
+      "patterns": ["numbness", "leg weak", "tingling down", "sunn", "jhunjhuni"],
+      "severity": "SEE_DOCTOR",
+      "message": "Numbness or weakness spreading into the legs can indicate nerve involvement. Please consult a doctor before starting any yoga practice for this."
+    },
+    {
+      "name": "Pain after fall or injury",
+      "patterns": ["fell", "accident", "injury", "gir gaya", "chot"],
+      "severity": "BLOCK_ADVICE",
+      "message": "Back pain after a fall or accident needs medical evaluation first. Please see a doctor before any yoga practice."
+    }
+  ],
+  "protocol": {
+    "level": "BEGINNER",
+    "title": "Beginner routine — Lower Back Pain",
+    "overview": "A gentle mobility and relaxation sequence that supports easing everyday lower back stiffness.",
+    "durationMins": 15,
+    "frequency": "daily",
+    "expectedTimeline": "Many people notice improved comfort within 2–4 weeks of regular practice.",
+    "precautions": "Move slowly and never push into pain. Stop if pain sharpens or radiates. This routine supports back comfort; it does not replace medical care.",
+    "steps": [
+      { "asanaSlug": "marjaryasana-bitilasana", "order": 1, "durationSec": 180, "reps": null, "modification": "Reduce range of motion if any pinching is felt" },
+      { "asanaSlug": "bhujangasana", "order": 2, "durationSec": 120, "reps": 3, "modification": "Keep the lift low (Ardha Bhujangasana) for the first week" },
+      { "asanaSlug": "shavasana", "order": 3, "durationSec": 300, "reps": null, "modification": "Place a rolled blanket under the knees for comfort" }
+    ]
+  }
+}

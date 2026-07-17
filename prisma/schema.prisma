@@ -1,0 +1,468 @@
+// =====================================================
+// Yoga Therapy AI Chatbot — Prisma Schema (MVP)
+// Stack: PostgreSQL + pgvector, Prisma, Next.js 14
+// =====================================================
+// NOTE: pgvector — run once in a migration:
+//   CREATE EXTENSION IF NOT EXISTS vector;
+// The `embedding` fields use Unsupported("vector(1536)")
+// (adjust dim to your embedding model).
+// =====================================================
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+// =====================================================
+// 1. USERS, AUTH & HEALTH PROFILE
+// =====================================================
+
+enum Role {
+  USER
+  THERAPIST_REVIEWER // vets protocols in admin panel
+  ADMIN
+}
+
+model User {
+  id            String    @id @default(cuid())
+  phone         String?   @unique // primary login for Indian users (OTP)
+  email         String?   @unique
+  name          String?
+  role          Role      @default(USER)
+  language      String    @default("en") // "en" | "hi" | "hinglish"
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime? // DPDP: soft delete, purge job hard-deletes later
+
+  profile        HealthProfile?
+  consents       Consent[]
+  conversations  Conversation[]
+  routines       UserRoutine[]
+  checkIns       CheckIn[]
+  subscription   Subscription?
+  reminders      ReminderSetting?
+}
+
+// DPDP: sensitive personal data — keep out of analytics/logs.
+model HealthProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  ageBand           AgeBand
+  sex               Sex?
+  experienceLevel   ExperienceLevel @default(BEGINNER)
+
+  // Structured contraindication flags — drive programmatic filtering
+  isPregnant        Boolean  @default(false)
+  pregnancyTrimester Int?    // 1..3 when isPregnant
+  hasHypertension   Boolean  @default(false)
+  hasHeartCondition Boolean  @default(false)
+  hasGlaucoma       Boolean  @default(false)
+  recentSurgery     Boolean  @default(false)
+  surgeryNote       String?  // free text, shown to escalation logic
+  injuries          InjuryArea[] // enum array
+
+  otherConditions   String?  // free text captured at intake
+  updatedAt         DateTime @updatedAt
+}
+
+enum AgeBand {
+  UNDER_18
+  A18_30
+  A31_45
+  A46_60
+  ABOVE_60
+}
+
+enum Sex {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+enum ExperienceLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum InjuryArea {
+  NECK
+  SHOULDER
+  LOWER_BACK
+  KNEE
+  WRIST
+  HIP
+  ANKLE
+}
+
+// DPDP: explicit, versioned consent records
+model Consent {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        ConsentType
+  version     String      // e.g. "v1.2" of your consent text
+  grantedAt   DateTime    @default(now())
+  revokedAt   DateTime?
+
+  @@index([userId, type])
+}
+
+enum ConsentType {
+  HEALTH_DATA_PROCESSING
+  WHATSAPP_MESSAGES
+  MARKETING
+}
+
+// =====================================================
+// 2. YOGA KNOWLEDGE BASE (the moat)
+// =====================================================
+
+enum ContentStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+model Condition {
+  id          String        @id @default(cuid())
+  slug        String        @unique // "lower-back-pain" → SEO landing page
+  name        String        // "Lower Back Pain"
+  nameHindi   String?       // "कमर दर्द"
+  track       ConditionTrack
+  description String
+  // Symptoms/phrases that help LLM extraction map user text → condition
+  aliases     String[]      // ["kamar dard", "back ache", "lumbar pain"]
+  status      ContentStatus @default(DRAFT)
+
+  protocols   Protocol[]
+  redFlags    RedFlagRule[]
+  chunks      KnowledgeChunk[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([track, status])
+}
+
+enum ConditionTrack {
+  MUSCULOSKELETAL
+  LIFESTYLE_METABOLIC
+  MENTAL_WELLNESS
+  WOMENS_HEALTH
+  DIGESTIVE_RESPIRATORY
+}
+
+model Asana {
+  id                String        @id @default(cuid())
+  slug              String        @unique
+  name              String        // "Bhujangasana"
+  englishName       String?       // "Cobra Pose"
+  hindiName         String?
+  category          AsanaCategory
+  difficulty        ExperienceLevel @default(BEGINNER)
+  instructions      String        // step-by-step, markdown
+  breathingCues     String?
+  imageUrl          String?       // Cloudinary
+  videoUrl          String?
+  status            ContentStatus @default(DRAFT)
+
+  // STRUCTURED contraindications — filtered in code, never left to LLM
+  contraindications AsanaContraindication[]
+  protocolSteps     ProtocolStep[]
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+}
+
+enum AsanaCategory {
+  ASANA        // physical posture
+  PRANAYAMA    // breathing
+  MEDITATION
+  KRIYA        // cleansing practice
+  RELAXATION   // shavasana, yoga nidra
+}
+
+// Maps 1:1 to HealthProfile flags so filtering is a pure function
+model AsanaContraindication {
+  id      String              @id @default(cuid())
+  asanaId String
+  asana   Asana               @relation(fields: [asanaId], references: [id], onDelete: Cascade)
+  flag    ContraindicationFlag
+  note    String?             // "Avoid inversions with uncontrolled BP"
+
+  @@unique([asanaId, flag])
+}
+
+enum ContraindicationFlag {
+  PREGNANCY
+  PREGNANCY_T1
+  PREGNANCY_T2
+  PREGNANCY_T3
+  HYPERTENSION
+  HEART_CONDITION
+  GLAUCOMA
+  RECENT_SURGERY
+  NECK_INJURY
+  SHOULDER_INJURY
+  LOWER_BACK_INJURY
+  KNEE_INJURY
+  WRIST_INJURY
+  HIP_INJURY
+  ANKLE_INJURY
+  MENSTRUATION
+  ELDERLY
+}
+
+// A vetted, versioned routine for a condition
+model Protocol {
+  id            String        @id @default(cuid())
+  conditionId   String
+  condition     Condition     @relation(fields: [conditionId], references: [id])
+  version       Int           @default(1)
+  level         ExperienceLevel @default(BEGINNER)
+  title         String        // "Beginner routine — Lower Back Pain"
+  overview      String
+  durationMins  Int           // total session length
+  frequency     String        // "daily", "5x/week"
+  expectedTimeline String?    // "Relief typically in 2–4 weeks of practice"
+  precautions   String        // shown before every session
+  status        ContentStatus @default(DRAFT)
+  reviewedById  String?       // therapist reviewer user id
+  reviewedAt    DateTime?
+  reviewNote    String?
+
+  steps         ProtocolStep[]
+  userRoutines  UserRoutine[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@unique([conditionId, level, version])
+  @@index([conditionId, status])
+}
+
+model ProtocolStep {
+  id          String   @id @default(cuid())
+  protocolId  String
+  protocol    Protocol @relation(fields: [protocolId], references: [id], onDelete: Cascade)
+  asanaId     String
+  asana       Asana    @relation(fields: [asanaId], references: [id])
+  order       Int
+  durationSec Int?     // hold/practice duration
+  reps        Int?
+  modification String? // "Keep knees bent if hamstrings are tight"
+
+  @@unique([protocolId, order])
+}
+
+// Hard-coded escalation rules — evaluated BEFORE any advice
+model RedFlagRule {
+  id          String     @id @default(cuid())
+  conditionId String?    // null = global rule (e.g., chest pain)
+  condition   Condition? @relation(fields: [conditionId], references: [id])
+  name        String     // "Radiating leg numbness"
+  patterns    String[]   // phrases/keywords for detection assist
+  message     String     // safe escalation message shown to user
+  severity    RedFlagSeverity @default(SEE_DOCTOR)
+  active      Boolean    @default(true)
+}
+
+enum RedFlagSeverity {
+  SEE_DOCTOR      // "please consult a doctor before continuing"
+  URGENT          // "seek medical attention promptly"
+  BLOCK_ADVICE    // no yoga advice given at all
+}
+
+// RAG chunks for follow-up Q&A, grounded per condition
+model KnowledgeChunk {
+  id          String                       @id @default(cuid())
+  conditionId String?
+  condition   Condition?                   @relation(fields: [conditionId], references: [id])
+  source      String                       // "protocol", "faq", "article:slug"
+  content     String
+  language    String                       @default("en")
+  embedding   Unsupported("vector(1536)")?
+  status      ContentStatus                @default(PUBLISHED)
+  createdAt   DateTime                     @default(now())
+
+  @@index([conditionId])
+}
+
+// =====================================================
+// 3. CONVERSATIONS & CHAT
+// =====================================================
+
+model Conversation {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Grounding scope: which condition/protocol this chat is anchored to
+  conditionId String?
+  protocolId  String?
+  title       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  messages    Message[]
+
+  @@index([userId, updatedAt])
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM_EVENT // escalations, intake summaries — rendered specially
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           MessageRole
+  content        String
+  // Observability: what the LLM extracted / which chunks grounded the answer
+  extractedJson  Json?        // {conditions:[], redFlags:[], confidence}
+  groundingIds   String[]     // KnowledgeChunk ids used
+  redFlagFired   Boolean      @default(false)
+  tokensIn       Int?
+  tokensOut      Int?
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+// =====================================================
+// 4. ROUTINES, PROGRESS & RETENTION
+// =====================================================
+
+model UserRoutine {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  protocolId  String
+  protocol    Protocol     @relation(fields: [protocolId], references: [id])
+  status      RoutineStatus @default(ACTIVE)
+  startedAt   DateTime     @default(now())
+  endedAt     DateTime?
+
+  sessions    SessionLog[]
+
+  @@index([userId, status])
+}
+
+enum RoutineStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  DISCONTINUED
+}
+
+model SessionLog {
+  id            String      @id @default(cuid())
+  userRoutineId String
+  userRoutine   UserRoutine @relation(fields: [userRoutineId], references: [id], onDelete: Cascade)
+  completedAt   DateTime    @default(now())
+  durationMins  Int?
+  feedback      SessionFeedback?
+  painLevel     Int?        // 0–10 self-report, drives adaptation later
+
+  @@index([userRoutineId, completedAt])
+}
+
+enum SessionFeedback {
+  TOO_EASY
+  JUST_RIGHT
+  TOO_HARD
+  FELT_PAIN // triggers a check-in / possible escalation
+}
+
+model CheckIn {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question  String   // "How's your back pain this week?"
+  answer    String?
+  scheduled DateTime
+  answeredAt DateTime?
+
+  @@index([userId, scheduled])
+}
+
+// WhatsApp / notification preferences (Phase 3, schema-ready now)
+model ReminderSetting {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  whatsappOptIn  Boolean  @default(false)
+  reminderTime   String?  // "07:00" local
+  timezone       String   @default("Asia/Kolkata")
+  daysOfWeek     Int[]    // [1..7]
+}
+
+// =====================================================
+// 5. BILLING (Razorpay Subscriptions)
+// =====================================================
+
+enum PlanTier {
+  FREE
+  PREMIUM_MONTHLY
+  PREMIUM_ANNUAL
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PENDING
+  HALTED
+  CANCELLED
+  EXPIRED
+}
+
+model Subscription {
+  id                     String             @id @default(cuid())
+  userId                 String             @unique
+  user                   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tier                   PlanTier           @default(FREE)
+  status                 SubscriptionStatus @default(ACTIVE)
+  razorpaySubscriptionId String?            @unique
+  razorpayCustomerId     String?
+  currentPeriodEnd       DateTime?
+  cancelAtPeriodEnd      Boolean            @default(false)
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+
+  invoices               Invoice[]
+}
+
+model Invoice {
+  id                String       @id @default(cuid())
+  subscriptionId    String
+  subscription      Subscription @relation(fields: [subscriptionId], references: [id])
+  razorpayInvoiceId String?      @unique
+  razorpayPaymentId String?
+  amountPaise       Int          // store money in paise
+  gstPaise          Int          @default(0)
+  currency          String       @default("INR")
+  status            String       // paid, failed, refunded
+  invoiceNumber     String?      // your GST-compliant sequence
+  paidAt            DateTime?
+  createdAt         DateTime     @default(now())
+
+  @@index([subscriptionId, createdAt])
+}
+
+// Razorpay webhook idempotency (you know this pattern from GhostGuard)
+model WebhookEvent {
+  id          String   @id // razorpay event id
+  type        String
+  payload     Json
+  processedAt DateTime?
+  createdAt   DateTime @default(now())
+}
