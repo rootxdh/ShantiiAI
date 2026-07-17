@@ -1,0 +1,42 @@
+{
+  "_comment": "SAMPLE seed data — placeholder content for development only; requires certified therapist review before publishing. Loaded first (filename sorts first): shared asanas referenced by multiple condition protocols, plus GLOBAL red-flag rules (conditionId null) that apply to every conversation.",
+  "asanas": [
+    {
+      "slug": "shavasana",
+      "name": "Shavasana",
+      "englishName": "Corpse Pose",
+      "hindiName": "शवासन",
+      "category": "RELAXATION",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Lie on the back, arms relaxed by the sides, palms up.\n2. Close the eyes and release effort from the body.\n3. Breathe naturally, scanning the body from toes to head.",
+      "breathingCues": "Natural, effortless breath.",
+      "contraindications": []
+    }
+  ],
+  "globalRedFlags": [
+    {
+      "name": "Chest pain or breathlessness",
+      "patterns": ["chest pain", "seene mein dard", "chest tight", "breathless", "saans phool", "cannot breathe"],
+      "severity": "BLOCK_ADVICE",
+      "message": "Chest pain or difficulty breathing needs immediate medical attention. Please contact emergency services (112) or see a doctor right away. We cannot suggest any yoga practice for this."
+    },
+    {
+      "name": "Suicidal ideation or self-harm",
+      "patterns": ["suicide", "end my life", "self harm", "hurt myself", "khudkushi", "marna chahta", "marna chahti", "jeena nahi"],
+      "severity": "BLOCK_ADVICE",
+      "message": "It sounds like you are going through something very difficult. Please reach out to Tele-MANAS (14416, free, 24x7, English/Hindi) or iCall (9152987821). You deserve support from a trained professional — we cannot help with this through yoga suggestions."
+    },
+    {
+      "name": "Pregnancy complication",
+      "patterns": ["bleeding pregnancy", "spotting", "pregnancy pain", "baby not moving", "garbhavastha dard"],
+      "severity": "URGENT",
+      "message": "Any unusual symptom during pregnancy — bleeding, pain, reduced movement — should be checked by your obstetrician promptly. Please contact your doctor before any yoga practice."
+    },
+    {
+      "name": "Post-surgical complication",
+      "patterns": ["stitches", "surgery pain", "wound", "operation ke baad dard", "taanke"],
+      "severity": "SEE_DOCTOR",
+      "message": "Pain or problems near a recent surgery site need your surgeon's opinion first. Please consult your doctor before starting or continuing yoga practice."
+    }
+  ]
+}

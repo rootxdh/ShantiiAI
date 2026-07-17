@@ -1,0 +1,111 @@
+{
+  "_comment": "SAMPLE seed format — placeholder content for development only. Requires certified yoga therapist review before publishing. Seed scripts create everything as DRAFT. References shavasana from 00-shared.json.",
+  "asanas": [
+    {
+      "slug": "sukhasana",
+      "name": "Sukhasana",
+      "englishName": "Easy Cross-Legged Sitting",
+      "hindiName": "सुखासन",
+      "category": "MEDITATION",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Sit cross-legged on a folded blanket so the hips are slightly above the knees.\n2. Lengthen the spine, soften the shoulders, rest hands on the knees.\n3. Close the eyes and simply watch the natural breath.",
+      "breathingCues": "No control — just notice the breath moving in and out.",
+      "contraindications": [
+        { "flag": "KNEE_INJURY", "note": "Sit on a chair with feet flat instead" },
+        { "flag": "HIP_INJURY", "note": "Sit on a chair or raise the seat higher" }
+      ]
+    },
+    {
+      "slug": "balasana",
+      "name": "Balasana",
+      "englishName": "Child's Pose",
+      "hindiName": "बालासन",
+      "category": "ASANA",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Kneel, big toes together, knees apart.\n2. Fold forward, resting the forehead on the mat or a cushion.\n3. Arms rest forward or alongside the body.\n4. Rise up slowly on an inhale.",
+      "breathingCues": "Feel the back of the ribs expand with each inhale.",
+      "contraindications": [
+        { "flag": "KNEE_INJURY", "note": "Place a cushion between thighs and calves, or skip" },
+        { "flag": "PREGNANCY_T2", "note": "Keep knees wide so there is no pressure on the belly" },
+        { "flag": "PREGNANCY_T3", "note": "Keep knees wide; come up if any discomfort" },
+        { "flag": "ANKLE_INJURY", "note": "Place a rolled towel under the ankles" }
+      ]
+    },
+    {
+      "slug": "setu-bandhasana",
+      "name": "Setu Bandhasana",
+      "englishName": "Bridge Pose",
+      "hindiName": "सेतु बंधासन",
+      "category": "ASANA",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Lie on the back, knees bent, feet hip-width and close to the hips.\n2. Press the feet down and lift the hips on an inhale.\n3. Keep the chin gently away from the chest; shoulders grounded.\n4. Lower slowly on an exhale, one vertebra at a time.",
+      "breathingCues": "Lift on inhale, hold with steady breath, release on exhale.",
+      "contraindications": [
+        { "flag": "NECK_INJURY", "note": "Avoid — the pose loads the neck and shoulders" },
+        { "flag": "SHOULDER_INJURY", "note": "Keep the lift low; arms relaxed" },
+        { "flag": "RECENT_SURGERY", "note": "Avoid after abdominal or spinal surgery" },
+        { "flag": "PREGNANCY_T3", "note": "Only a small lift with support under the hips" }
+      ]
+    },
+    {
+      "slug": "nadi-shodhana",
+      "name": "Nadi Shodhana",
+      "englishName": "Channel-Clearing Breath",
+      "hindiName": "नाड़ी शोधन",
+      "category": "PRANAYAMA",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Sit tall and relaxed.\n2. Close the right nostril with the thumb; exhale fully, then inhale through the left.\n3. Switch: close the left nostril, exhale and inhale through the right.\n4. Continue alternating with slow, even breaths.",
+      "breathingCues": "Smooth and quiet; let the exhale be a little longer than the inhale.",
+      "contraindications": []
+    }
+  ],
+  "condition": {
+    "slug": "stress-anxiety",
+    "name": "Stress & Anxiety",
+    "nameHindi": "तनाव और चिंता",
+    "track": "MENTAL_WELLNESS",
+    "description": "Everyday stress, restlessness, and mild anxiety — racing thoughts, tension in the body, difficulty relaxing.",
+    "aliases": [
+      "stress",
+      "tension",
+      "anxiety",
+      "chinta",
+      "tanav",
+      "ghabrahat",
+      "man ashant",
+      "overthinking",
+      "racing thoughts",
+      "bechaini"
+    ]
+  },
+  "redFlags": [
+    {
+      "name": "Panic attacks",
+      "patterns": ["panic attack", "heart racing suddenly", "dar ka daura", "ghabrahat ka daura"],
+      "severity": "SEE_DOCTOR",
+      "message": "Repeated episodes of intense fear with a racing heart deserve professional support. Please consult a doctor or mental health professional — these practices can complement care once you have guidance."
+    },
+    {
+      "name": "Persistent low mood or hopelessness",
+      "patterns": ["depressed", "hopeless", "no interest", "udaas har waqt", "kuch achha nahi lagta"],
+      "severity": "SEE_DOCTOR",
+      "message": "A persistently low mood for more than two weeks deserves care from a mental health professional. Tele-MANAS (14416) offers free support in English and Hindi. Yoga can complement, not replace, that support."
+    }
+  ],
+  "protocol": {
+    "level": "BEGINNER",
+    "title": "Beginner routine — Calm & Steady",
+    "overview": "A short grounding sequence that supports settling the nervous system: gentle movement, a resting fold, slow alternate-nostril breathing, and deep relaxation.",
+    "durationMins": 20,
+    "frequency": "daily",
+    "expectedTimeline": "Many people feel calmer after each session; steadier baseline often within 2–4 weeks.",
+    "precautions": "Let every practice feel easeful — effort and strain work against the purpose here. If slow breathing ever increases anxiety, return to normal breathing and rest. This routine supports stress management; it does not replace professional mental health care.",
+    "steps": [
+      { "asanaSlug": "sukhasana", "order": 1, "durationSec": 180, "reps": null, "modification": "Chair sitting is completely fine" },
+      { "asanaSlug": "setu-bandhasana", "order": 2, "durationSec": 120, "reps": 3, "modification": "Small, comfortable lift — height is not the goal" },
+      { "asanaSlug": "balasana", "order": 3, "durationSec": 180, "reps": null, "modification": "Rest the forehead on a cushion if it doesn't reach the floor" },
+      { "asanaSlug": "nadi-shodhana", "order": 4, "durationSec": 300, "reps": null, "modification": "Plain slow breathing is fine if nostril-switching feels fiddly" },
+      { "asanaSlug": "shavasana", "order": 5, "durationSec": 300, "reps": null, "modification": "Cover yourself with a light blanket" }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "_comment": "SAMPLE seed format — placeholder content for development only. Requires certified yoga therapist review before publishing. Seed scripts create everything as DRAFT.",
+  "asanas": [
+    {
+      "slug": "viparita-karani",
+      "name": "Viparita Karani",
+      "englishName": "Legs-Up-the-Wall Pose",
+      "hindiName": "विपरीत करणी",
+      "category": "ASANA",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Sit sideways next to a wall, then swing the legs up the wall as you lie back.\n2. Rest the hips close to or slightly away from the wall; arms relaxed by the sides.\n3. Close the eyes and rest here.\n4. To come out, bend the knees and roll to one side.",
+      "breathingCues": "Slow, natural breathing; let the exhale lengthen.",
+      "contraindications": [
+        { "flag": "GLAUCOMA", "note": "Avoid mild inversions with raised eye pressure" },
+        { "flag": "HEART_CONDITION", "note": "Only with doctor's clearance; keep duration short" },
+        { "flag": "MENSTRUATION", "note": "Some practitioners prefer to skip inversions during periods — optional" }
+      ]
+    },
+    {
+      "slug": "supta-baddha-konasana",
+      "name": "Supta Baddha Konasana",
+      "englishName": "Reclining Bound Angle Pose",
+      "hindiName": "सुप्त बद्ध कोणासन",
+      "category": "ASANA",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Lie on the back, bend the knees and bring the soles of the feet together.\n2. Let the knees fall open; support each thigh with a cushion if needed.\n3. Rest one hand on the belly, one on the chest.\n4. Stay with soft breathing, then draw knees together to release.",
+      "breathingCues": "Feel the belly rise on the inhale and soften on the exhale.",
+      "contraindications": [
+        { "flag": "HIP_INJURY", "note": "Support the thighs generously or skip" },
+        { "flag": "KNEE_INJURY", "note": "Support under both knees" },
+        { "flag": "PREGNANCY_T2", "note": "Recline on a bolster so the head stays above the belly" },
+        { "flag": "PREGNANCY_T3", "note": "Recline on a bolster so the head stays above the belly" }
+      ]
+    },
+    {
+      "slug": "bhramari",
+      "name": "Bhramari Pranayama",
+      "englishName": "Humming Bee Breath",
+      "hindiName": "भ्रामरी प्राणायाम",
+      "category": "PRANAYAMA",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Sit comfortably with a tall spine, eyes closed.\n2. Gently close the ears with the thumbs, rest fingers on the head.\n3. Inhale through the nose; exhale making a soft humming sound like a bee.\n4. Repeat 5–9 rounds, then sit quietly.",
+      "breathingCues": "Long, smooth humming exhale; never strain.",
+      "contraindications": []
+    },
+    {
+      "slug": "anulom-vilom",
+      "name": "Anulom Vilom",
+      "englishName": "Alternate Nostril Breathing",
+      "hindiName": "अनुलोम विलोम",
+      "category": "PRANAYAMA",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Sit comfortably with a tall spine.\n2. With the right thumb, close the right nostril; inhale through the left.\n3. Close the left nostril with the ring finger; exhale through the right.\n4. Inhale right, exhale left — that is one round. Continue slowly.",
+      "breathingCues": "Unhurried and silent; equal inhale and exhale, no breath holding.",
+      "contraindications": []
+    },
+    {
+      "slug": "yoga-nidra",
+      "name": "Yoga Nidra",
+      "englishName": "Yogic Sleep (guided relaxation)",
+      "hindiName": "योग निद्रा",
+      "category": "RELAXATION",
+      "difficulty": "BEGINNER",
+      "instructions": "1. Lie in Shavasana with a light cover; get fully comfortable.\n2. Follow a guided rotation of awareness through the body.\n3. Remain still and awake, simply listening.\n4. Take your time coming out; move gently.",
+      "breathingCues": "Natural breath throughout; no control needed.",
+      "contraindications": []
+    }
+  ],
+  "condition": {
+    "slug": "insomnia",
+    "name": "Insomnia / Poor Sleep",
+    "nameHindi": "अनिद्रा",
+    "track": "MENTAL_WELLNESS",
+    "description": "Difficulty falling asleep, staying asleep, or unrefreshing sleep, commonly linked to stress, screen habits, and irregular routine.",
+    "aliases": [
+      "neend nahi aati",
+      "neend nahi",
+      "nind ki samasya",
+      "cant sleep",
+      "can't sleep",
+      "sleep problem",
+      "sleeplessness",
+      "anidra",
+      "poor sleep",
+      "raat ko neend"
+    ]
+  },
+  "redFlags": [
+    {
+      "name": "Possible sleep apnea",
+      "patterns": ["snoring", "gasping", "stop breathing", "kharate", "saans rukti"],
+      "severity": "SEE_DOCTOR",
+      "message": "Loud snoring with gasping or pauses in breathing can indicate sleep apnea, which needs medical evaluation. Please consult a doctor — yoga can complement treatment afterwards."
+    },
+    {
+      "name": "Chronic insomnia on sleep medication",
+      "patterns": ["sleeping pills", "neend ki goli", "sleep medicine", "alprazolam", "zolpidem"],
+      "severity": "SEE_DOCTOR",
+      "message": "If you are taking sleep medication, please talk to your doctor before changing any routine. These practices may complement your treatment, but medication decisions belong with your doctor."
+    }
+  ],
+  "protocol": {
+    "level": "BEGINNER",
+    "title": "Beginner wind-down routine — Better Sleep",
+    "overview": "A calming pre-bed sequence that supports the body's natural shift towards rest: gentle restorative postures followed by slow breathing and guided relaxation.",
+    "durationMins": 25,
+    "frequency": "daily, 30–60 minutes before bed",
+    "expectedTimeline": "Many people notice easier wind-down within 2–3 weeks of regular evening practice.",
+    "precautions": "Practice in dim light, away from screens. Nothing here should feel effortful — if a posture is uncomfortable, prop it up or skip it. This routine supports better sleep habits; it does not replace medical care for persistent insomnia.",
+    "steps": [
+      { "asanaSlug": "viparita-karani", "order": 1, "durationSec": 300, "reps": null, "modification": "Place a folded blanket under the hips for comfort" },
+      { "asanaSlug": "supta-baddha-konasana", "order": 2, "durationSec": 300, "reps": null, "modification": "Support both thighs with cushions" },
+      { "asanaSlug": "bhramari", "order": 3, "durationSec": 180, "reps": 7, "modification": "Keep the hum soft enough that it feels soothing" },
+      { "asanaSlug": "anulom-vilom", "order": 4, "durationSec": 180, "reps": null, "modification": "Stop if you feel light-headed and breathe normally" },
+      { "asanaSlug": "yoga-nidra", "order": 5, "durationSec": 600, "reps": null, "modification": "It is fine to fall asleep during this — that is the goal tonight" }
+    ]
+  }
+}

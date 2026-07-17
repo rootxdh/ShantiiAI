@@ -11,7 +11,9 @@ export const authConfig = {
       const loggedIn = !!auth?.user;
 
       const isProtected =
-        pathname.startsWith("/dashboard") || pathname.startsWith("/intake");
+        pathname.startsWith("/dashboard") ||
+        pathname.startsWith("/intake") ||
+        pathname.startsWith("/admin"); // role check happens in admin layout (needs DB)
       if (isProtected) return loggedIn;
 
       if (pathname === "/login" && loggedIn) {

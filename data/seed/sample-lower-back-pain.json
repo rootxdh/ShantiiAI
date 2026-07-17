@@ -1,5 +1,5 @@
 {
-  "_comment": "SAMPLE seed format — placeholder content for development only. Real protocols must be authored in-house and reviewed by a certified yoga therapist before publishing. Seed scripts must create everything as DRAFT.",
+  "_comment": "SAMPLE seed format — placeholder content for development only. Real protocols must be authored in-house and reviewed by a certified yoga therapist before publishing. Seed scripts must create everything as DRAFT. References shavasana from 00-shared.json.",
   "asanas": [
     {
       "slug": "marjaryasana-bitilasana",
@@ -29,17 +29,6 @@
         { "flag": "RECENT_SURGERY", "note": "Avoid after abdominal/spinal surgery" },
         { "flag": "LOWER_BACK_INJURY", "note": "Only gentle lift; skip if pain radiates" }
       ]
-    },
-    {
-      "slug": "shavasana",
-      "name": "Shavasana",
-      "englishName": "Corpse Pose",
-      "hindiName": "शवासन",
-      "category": "RELAXATION",
-      "difficulty": "BEGINNER",
-      "instructions": "1. Lie on the back, arms relaxed by the sides, palms up.\n2. Close the eyes and release effort from the body.\n3. Breathe naturally, scanning the body from toes to head.",
-      "breathingCues": "Natural, effortless breath.",
-      "contraindications": []
     }
   ],
   "condition": {

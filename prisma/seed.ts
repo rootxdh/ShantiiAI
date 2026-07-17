@@ -75,6 +75,8 @@ const seedFileSchema = z.object({
   asanas: z.array(asanaSchema).default([]),
   condition: conditionSchema.optional(),
   redFlags: z.array(redFlagSchema).default([]),
+  // Global escalation rules (conditionId null) — apply to every conversation
+  globalRedFlags: z.array(redFlagSchema).default([]),
   protocol: protocolSchema.optional(),
 });
 
@@ -101,8 +103,20 @@ async function seedFile(filePath: string) {
     }
   }
 
+  if (data.globalRedFlags.length > 0) {
+    await prisma.redFlagRule.deleteMany({
+      where: { conditionId: null, name: { in: data.globalRedFlags.map((r) => r.name) } },
+    });
+    await prisma.redFlagRule.createMany({
+      data: data.globalRedFlags.map((r) => ({ conditionId: null, ...r })),
+    });
+  }
+
   if (!data.condition) {
-    console.log(`  ${fileName}: ${data.asanas.length} asana(s), no condition`);
+    console.log(
+      `  ${fileName}: ${data.asanas.length} asana(s), ` +
+        `${data.globalRedFlags.length} global red flag(s), no condition`
+    );
     return;
   }
 
