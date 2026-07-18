@@ -64,12 +64,14 @@ export async function POST(req: Request) {
     }
   }
 
+  let ingestConditionId: string | null = null;
   if (entity === "asana") {
     await db.asana.update({ where: { id }, data: { status: transition.to } });
   } else if (entity === "condition") {
     await db.condition.update({ where: { id }, data: { status: transition.to } });
+    ingestConditionId = id;
   } else {
-    await db.protocol.update({
+    const protocol = await db.protocol.update({
       where: { id },
       data: {
         status: transition.to,
@@ -78,7 +80,15 @@ export async function POST(req: Request) {
           : {}),
         ...(action === "reject" ? { reviewNote: reviewNote ?? null } : {}),
       },
+      select: { conditionId: true },
     });
+    ingestConditionId = protocol.conditionId;
+  }
+
+  // Keep the RAG index in sync: re-chunk + re-embed on publish/archive
+  if (ingestConditionId && (action === "publish" || action === "archive")) {
+    const { enqueueIngestion } = await import("@/lib/queues");
+    await enqueueIngestion(ingestConditionId);
   }
 
   return NextResponse.json({ ok: true, status: transition.to });

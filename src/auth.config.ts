@@ -13,6 +13,7 @@ export const authConfig = {
       const isProtected =
         pathname.startsWith("/dashboard") ||
         pathname.startsWith("/intake") ||
+        pathname.startsWith("/chat") ||
         pathname.startsWith("/admin"); // role check happens in admin layout (needs DB)
       if (isProtected) return loggedIn;
 

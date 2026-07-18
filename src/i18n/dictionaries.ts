@@ -107,6 +107,24 @@ const en = {
       "We don't have a vetted routine for that yet — we only suggest practices our therapists have reviewed. Right now we can support:",
     unsupportedFooter: "If one of these fits, tell us more about it.",
   },
+  chat: {
+    title: "ShantiiAI",
+    placeholder: "Tell us what's troubling you… (English/Hindi/Hinglish)",
+    followupPlaceholder: "Ask anything about your routine…",
+    send: "Send",
+    newChat: "New conversation",
+    protocolIntro:
+      "Here is your therapist-vetted routine. Move gently, and ask me anything about it below.",
+    excludedNote: (n: number) =>
+      `${n} practice${n === 1 ? " was" : "s were"} left out of your routine based on your health profile — your safety comes first.`,
+    steps: "Steps",
+    precautions: "Precautions",
+    perWeek: "Frequency",
+    mins: "min",
+    thinking: "Thinking…",
+    greeting:
+      "Namaste 🙏 Tell me what's troubling you — back pain, poor sleep, stress — and I'll find a therapist-vetted routine that supports you.",
+  },
 };
 
 export type Dict = typeof en;
@@ -210,6 +228,24 @@ const hi: Dict = {
     unsupported:
       "इसके लिए अभी हमारे पास विशेषज्ञ-समीक्षित रूटीन नहीं है — हम केवल वही सुझाते हैं जो हमारे थेरेपिस्ट ने जाँचा हो। अभी हम इनमें सहयोग कर सकते हैं:",
     unsupportedFooter: "अगर इनमें से कोई मिलता-जुलता है, तो हमें और बताएं।",
+  },
+  chat: {
+    title: "ShantiiAI",
+    placeholder: "बताएं क्या परेशानी है… (हिंदी/English/Hinglish)",
+    followupPlaceholder: "अपने रूटीन के बारे में कुछ भी पूछें…",
+    send: "भेजें",
+    newChat: "नई बातचीत",
+    protocolIntro:
+      "यह रहा आपका थेरेपिस्ट-जाँचा रूटीन। धीरे-धीरे अभ्यास करें, और नीचे इसके बारे में कुछ भी पूछें।",
+    excludedNote: (n: number) =>
+      `आपकी स्वास्थ्य प्रोफ़ाइल के आधार पर ${n} अभ्यास रूटीन से हटाए गए — आपकी सुरक्षा सबसे पहले।`,
+    steps: "चरण",
+    precautions: "सावधानियाँ",
+    perWeek: "आवृत्ति",
+    mins: "मिनट",
+    thinking: "सोच रहे हैं…",
+    greeting:
+      "नमस्ते 🙏 बताइए क्या परेशानी है — कमर दर्द, नींद की समस्या, तनाव — हम आपके लिए थेरेपिस्ट-जाँचा रूटीन खोजेंगे।",
   },
 };
 

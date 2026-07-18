@@ -11,7 +11,9 @@
     "db:generate": "prisma generate",
     "db:seed": "tsx prisma/seed.ts",
     "make-admin": "tsx scripts/make-admin.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "worker": "tsx --env-file=.env scripts/ingestion-worker.ts",
+    "ingest:all": "tsx --env-file=.env scripts/ingest-all.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -33,6 +35,7 @@
     "@radix-ui/react-radio-group": "^1.4.3",
     "@radix-ui/react-select": "^2.3.3",
     "@radix-ui/react-slot": "^1.3.0",
+    "bullmq": "^5.80.8",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "ioredis": "^5.11.1",

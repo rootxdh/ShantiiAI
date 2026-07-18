@@ -30,7 +30,9 @@ export default async function DashboardPage() {
           <CardDescription>{t.intakeDone}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <p className="text-sm text-muted-foreground">{t.comingSoon}</p>
+          <Button asChild className="w-full bg-emerald-700 hover:bg-emerald-800">
+            <a href="/chat">Start chatting 🧘</a>
+          </Button>
           <form
             action={async () => {
               "use server";
