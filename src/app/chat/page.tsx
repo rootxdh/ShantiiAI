@@ -4,11 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { getDictionary } from "@/i18n/dictionaries";
+import { useDict } from "@/i18n/lang-context";
+import { LanguageToggle } from "@/components/language-toggle";
 import { cn } from "@/lib/utils";
-
-const dict = getDictionary("en");
-const t = dict.chat;
 
 type ProtocolCard = {
   type: "protocol_card";
@@ -55,6 +53,7 @@ function parseExtras(extractedJson: unknown): Pick<UiMessage, "card" | "clarifyO
 }
 
 function StepCard({ step }: { step: ProtocolCard["steps"][number] }) {
+  const t = useDict().chat;
   const [open, setOpen] = useState(false);
   const mins = step.durationSec ? Math.max(1, Math.round(step.durationSec / 60)) : null;
   return (
@@ -83,6 +82,7 @@ function StepCard({ step }: { step: ProtocolCard["steps"][number] }) {
 }
 
 function ProtocolCardView({ card }: { card: ProtocolCard }) {
+  const t = useDict().chat;
   const [started, setStarted] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -137,6 +137,7 @@ function ProtocolCardView({ card }: { card: ProtocolCard }) {
 }
 
 export default function ChatPage() {
+  const t = useDict().chat;
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [conditionId, setConditionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<UiMessage[]>([]);
@@ -301,7 +302,8 @@ export default function ChatPage() {
     <main className="mx-auto flex h-screen max-w-2xl flex-col bg-gradient-to-b from-emerald-50 to-white">
       <header className="flex items-center justify-between border-b bg-white/70 px-4 py-3 backdrop-blur">
         <h1 className="font-semibold text-emerald-900">{t.title}</h1>
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
+          <LanguageToggle />
           <Button asChild variant="outline" size="sm">
             <a href="/routine">{t.myRoutines}</a>
           </Button>

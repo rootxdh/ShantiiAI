@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { z } from "zod";
 import { ContentStatus, MessageRole, Prisma } from "@prisma/client";
 import { auth } from "@/auth";
@@ -34,7 +35,8 @@ export async function POST(req: Request) {
   });
   if (!condition) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
 
-  const built = await buildProtocolCard(condition.id, profile, "en");
+  const lang = cookies().get("lang")?.value === "hi" ? ("hi" as const) : ("en" as const);
+  const built = await buildProtocolCard(condition.id, profile, lang);
   if (!built) return NextResponse.json({ error: "NO_PROTOCOL" }, { status: 404 });
 
   await db.conversation.update({

@@ -6,11 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getDictionary } from "@/i18n/dictionaries";
+import { useDict } from "@/i18n/lang-context";
+import { LanguageToggle } from "@/components/language-toggle";
 import { cn } from "@/lib/utils";
-
-const dict = getDictionary("en");
-const t = dict.routine;
 
 type Routine = {
   id: string;
@@ -33,6 +31,7 @@ function LogForm({
   routine: Routine;
   onDone: (paused: boolean, checkIn: CheckIn) => void;
 }) {
+  const t = useDict().routine;
   const [duration, setDuration] = useState(String(routine.protocol.durationMins));
   const [feedback, setFeedback] = useState<(typeof FEEDBACK)[number] | null>(null);
   const [pain, setPain] = useState(0);
@@ -117,6 +116,7 @@ function LogForm({
 }
 
 export default function RoutinePage() {
+  const t = useDict().routine;
   const [routines, setRoutines] = useState<Routine[]>([]);
   const [checkIn, setCheckIn] = useState<CheckIn>(null);
   const [checkInNote, setCheckInNote] = useState<string | null>(null);
@@ -175,9 +175,12 @@ export default function RoutinePage() {
     <main className="mx-auto min-h-screen max-w-2xl space-y-4 bg-gradient-to-b from-emerald-50 to-white p-4 pt-8">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold text-emerald-900">{t.title}</h1>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/chat">{t.goChat}</Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <LanguageToggle />
+          <Button asChild variant="outline" size="sm">
+            <Link href="/chat">{t.goChat}</Link>
+          </Button>
+        </div>
       </div>
 
       {checkIn && (

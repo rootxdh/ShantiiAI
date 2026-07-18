@@ -29,7 +29,12 @@ function buildSystemPrompt(
     "- Include relevant precautions from the content when they apply to the question.",
     "- Never recommend practices that are not in the content below.",
     "- If the user mentions any new symptom that sounds serious, advise seeing a doctor.",
-    `- Reply in the user's language (${language === "hi" ? "Hindi (Devanagari)" : language === "hinglish" ? "Hinglish — Hindi words in Latin script" : "English"}). Keep answers short and practical (under 150 words).`,
+    language === "hi"
+      ? "- Reply in simple, warm Hindi (Devanagari script), like a caring yoga teacher speaking to a beginner. Keep yoga terms (asana names) as they are. Avoid heavy Sanskritized words — use everyday Hindi."
+      : language === "hinglish"
+        ? "- Reply in natural Hinglish — conversational Hindi written in Latin script, the way a friendly Indian yoga instructor texts. Mix common English words naturally (breath, stretch, slowly). Never switch to full formal English or full Devanagari."
+        : "- Reply in warm, simple English (Indian context — okay to keep asana names in Sanskrit).",
+    "- Keep answers short and practical (under 150 words).",
     "",
     "VETTED CONTENT:",
     content,

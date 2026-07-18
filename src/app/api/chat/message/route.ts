@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { z } from "zod";
 import { ContentStatus, MessageRole, Prisma } from "@prisma/client";
 import { auth } from "@/auth";
@@ -74,9 +75,11 @@ export async function POST(req: Request) {
   }
 
   // ---- 1. Programmatic red-flag scan before anything else -----------------
+  // (extraction hasn't run yet, so use the UI language preference)
+  const uiLang: Lang = cookies().get("lang")?.value === "hi" ? "hi" : "en";
   const preMatches = await scanRedFlags(text, conversation.conditionId ? [conversation.conditionId] : []);
   if (preMatches.length > 0) {
-    const flag = escalationPayload(preMatches[0], "en");
+    const flag = escalationPayload(preMatches[0], uiLang);
     await assistantMessage(flag.message, {
       redFlagFired: true,
       extractedJson: { type: "red_flag", severity: flag.severity, name: flag.name },

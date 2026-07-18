@@ -7,6 +7,11 @@ export type Lang = "en" | "hi";
 const en = {
   brand: "ShantiiAI",
   tagline: "Yoga guidance that supports your everyday health",
+  home: {
+    blurb:
+      "Tell us what's troubling you — back pain, poor sleep, stress — and get a therapist-vetted yoga routine, personalised with safety checks for your body. Yoga supports wellbeing; it does not replace medical care.",
+    cta: "Get started",
+  },
   login: {
     title: "Welcome to ShantiiAI",
     phoneLabel: "Mobile number",
@@ -88,6 +93,8 @@ const en = {
     intakeDone: "Your health profile is set up.",
     comingSoon:
       "Chat-based yoga guidance is coming next. Your profile ensures every suggestion is filtered for your safety.",
+    startChat: "Start chatting 🧘",
+    myRoutines: "My routines 🔥",
     signOut: "Sign out",
   },
   escalation: {
@@ -168,6 +175,11 @@ export type Dict = typeof en;
 const hi: Dict = {
   brand: "ShantiiAI",
   tagline: "योग मार्गदर्शन जो आपके रोज़मर्रा के स्वास्थ्य को सहारा दे",
+  home: {
+    blurb:
+      "बताइए क्या परेशानी है — कमर दर्द, नींद की समस्या, तनाव — और पाइए थेरेपिस्ट-जाँचा योग रूटीन, आपके शरीर की सुरक्षा जाँच के साथ। योग सेहत को सहारा देता है; यह चिकित्सा का विकल्प नहीं है।",
+    cta: "शुरू करें",
+  },
   login: {
     title: "ShantiiAI में आपका स्वागत है",
     phoneLabel: "मोबाइल नंबर",
@@ -248,6 +260,8 @@ const hi: Dict = {
     intakeDone: "आपकी स्वास्थ्य प्रोफ़ाइल तैयार है।",
     comingSoon:
       "चैट आधारित योग मार्गदर्शन जल्द आ रहा है। आपकी प्रोफ़ाइल हर सुझाव को आपकी सुरक्षा के लिए फ़िल्टर करती है।",
+    startChat: "चैट शुरू करें 🧘",
+    myRoutines: "मेरे रूटीन 🔥",
     signOut: "साइन आउट",
   },
   escalation: {

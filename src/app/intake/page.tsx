@@ -7,11 +7,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getDictionary } from "@/i18n/dictionaries";
+import { useDict } from "@/i18n/lang-context";
+import { LanguageToggle } from "@/components/language-toggle";
 import { cn } from "@/lib/utils";
-
-const dict = getDictionary("en");
-const t = dict.intake;
 
 const AGE_BANDS = ["UNDER_18", "A18_30", "A31_45", "A46_60", "ABOVE_60"] as const;
 const SEXES = ["MALE", "FEMALE", "OTHER", "PREFER_NOT_TO_SAY"] as const;
@@ -71,6 +69,7 @@ function Toggle({
 }
 
 export default function IntakePage() {
+  const t = useDict().intake;
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -159,7 +158,8 @@ export default function IntakePage() {
   const stepNames = [t.steps.basics, t.steps.health, t.steps.consent];
 
   return (
-    <main className="flex min-h-screen justify-center bg-gradient-to-b from-emerald-50 to-white p-4 pt-10">
+    <main className="relative flex min-h-screen justify-center bg-gradient-to-b from-emerald-50 to-white p-4 pt-10">
+      <LanguageToggle className="absolute right-4 top-4" />
       <Card className="h-fit w-full max-w-lg">
         <CardHeader>
           <CardTitle className="text-2xl">{t.title}</CardTitle>

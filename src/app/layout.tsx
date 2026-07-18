@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { cookies } from "next/headers";
+import { LangProvider } from "@/i18n/lang-context";
+import type { Lang } from "@/i18n/dictionaries";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -24,12 +27,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const lang: Lang = cookies().get("lang")?.value === "hi" ? "hi" : "en";
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <LangProvider lang={lang}>{children}</LangProvider>
       </body>
     </html>
   );

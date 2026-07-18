@@ -7,12 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getDictionary } from "@/i18n/dictionaries";
-
-const dict = getDictionary("en");
-const t = dict.login;
+import { useDict } from "@/i18n/lang-context";
+import { LanguageToggle } from "@/components/language-toggle";
 
 export default function LoginPage() {
+  const dict = useDict();
+  const t = dict.login;
   const router = useRouter();
   const [step, setStep] = useState<"phone" | "otp">("phone");
   const [phone, setPhone] = useState("");
@@ -68,7 +68,8 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-emerald-50 to-white p-4">
+    <main className="relative flex min-h-screen items-center justify-center bg-gradient-to-b from-emerald-50 to-white p-4">
+      <LanguageToggle className="absolute right-4 top-4" />
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">{t.title}</CardTitle>
