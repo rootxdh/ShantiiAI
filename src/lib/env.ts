@@ -12,6 +12,14 @@ const envSchema = z.object({
   DATABASE_URL: z.string().url(),
   REDIS_URL: z.string().url(),
 
+  // Deployment knobs
+  // OTP_MOCK=true keeps the fixed-code OTP in production (STAGING ONLY —
+  // anyone can log in; remove before public launch)
+  OTP_MOCK: z.enum(["true", "false"]).optional(),
+  // INGEST_INLINE=true runs chunking+embedding inside the publish request
+  // (serverless-friendly; no BullMQ worker needed at small content scale)
+  INGEST_INLINE: z.enum(["true", "false"]).optional(),
+
   // LLM provider (M4+) — Anthropic primary; mock keyword extractor when no key
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
   ANTHROPIC_MODEL: z.string().min(1).default("claude-sonnet-5"),

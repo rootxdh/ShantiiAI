@@ -11,6 +11,8 @@ function redisConnection() {
     host: url.hostname,
     port: Number(url.port || 6379),
     password: url.password || undefined,
+    // Upstash/managed Redis use rediss:// (TLS)
+    ...(url.protocol === "rediss:" ? { tls: {} } : {}),
   };
 }
 

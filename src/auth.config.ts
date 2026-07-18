@@ -3,6 +3,7 @@ import type { NextAuthConfig } from "next-auth";
 // Edge-safe config shared by middleware.ts (no Node-only imports here).
 export const authConfig = {
   providers: [],
+  trustHost: true, // required behind Vercel's proxy
   session: { strategy: "jwt" },
   pages: { signIn: "/login" },
   callbacks: {

@@ -85,10 +85,20 @@ export async function POST(req: Request) {
     ingestConditionId = protocol.conditionId;
   }
 
-  // Keep the RAG index in sync: re-chunk + re-embed on publish/archive
+  // Keep the RAG index in sync: re-chunk + re-embed on publish/archive.
+  // Serverless deployments run it inline (INGEST_INLINE); otherwise BullMQ.
   if (ingestConditionId && (action === "publish" || action === "archive")) {
-    const { enqueueIngestion } = await import("@/lib/queues");
-    await enqueueIngestion(ingestConditionId);
+    if (process.env.INGEST_INLINE === "true") {
+      const { ingestCondition } = await import("@/lib/ingestion");
+      try {
+        await ingestCondition(ingestConditionId);
+      } catch {
+        console.warn(`[ingestion] inline ingest failed for condition ${ingestConditionId}`);
+      }
+    } else {
+      const { enqueueIngestion } = await import("@/lib/queues");
+      await enqueueIngestion(ingestConditionId);
+    }
   }
 
   return NextResponse.json({ ok: true, status: transition.to });

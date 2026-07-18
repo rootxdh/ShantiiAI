@@ -11,7 +11,10 @@ const MAX_VERIFY_ATTEMPTS = 5;
 const RESEND_COOLDOWN_SEC = 30;
 const MOCK_CODE = "123456";
 
-const isMock = process.env.NODE_ENV !== "production";
+// Mock also runs in production when OTP_MOCK=true (staging until MSG91/Twilio
+// is wired). SECURITY: with the mock enabled anyone can log in to any phone
+// number with 123456 — never launch publicly with OTP_MOCK=true.
+const isMock = process.env.NODE_ENV !== "production" || process.env.OTP_MOCK === "true";
 
 const codeKey = (phone: string) => `otp:code:${phone}`;
 const attemptsKey = (phone: string) => `otp:attempts:${phone}`;

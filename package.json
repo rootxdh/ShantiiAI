@@ -13,7 +13,9 @@
     "make-admin": "tsx scripts/make-admin.ts",
     "test": "vitest run",
     "worker": "tsx --env-file=.env scripts/ingestion-worker.ts",
-    "ingest:all": "tsx --env-file=.env scripts/ingest-all.ts"
+    "ingest:all": "tsx --env-file=.env scripts/ingest-all.ts",
+    "postinstall": "prisma generate",
+    "db:deploy": "prisma migrate deploy"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
