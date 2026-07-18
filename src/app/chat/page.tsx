@@ -12,7 +12,7 @@ const t = dict.chat;
 
 type ProtocolCard = {
   type: "protocol_card";
-  condition: { slug: string; name: string };
+  condition: { id: string; slug: string; name: string };
   protocol: {
     title: string;
     overview: string;
@@ -83,6 +83,23 @@ function StepCard({ step }: { step: ProtocolCard["steps"][number] }) {
 }
 
 function ProtocolCardView({ card }: { card: ProtocolCard }) {
+  const [started, setStarted] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  async function startRoutine() {
+    setBusy(true);
+    try {
+      const res = await fetch("/api/routine/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ conditionId: card.condition.id }),
+      });
+      if (res.ok) setStarted(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <Card className="border-emerald-200 bg-emerald-50/50">
       <CardHeader className="pb-2">
@@ -102,6 +119,18 @@ function ProtocolCardView({ card }: { card: ProtocolCard }) {
           <span className="font-medium">{t.precautions}: </span>
           {card.protocol.precautions}
         </div>
+        {started ? (
+          <p className="text-sm text-emerald-800">
+            {t.routineStarted}{" "}
+            <a href="/routine" className="font-medium underline">
+              {t.myRoutines}
+            </a>
+          </p>
+        ) : (
+          <Button size="sm" className="bg-emerald-700 hover:bg-emerald-800" disabled={busy} onClick={() => void startRoutine()}>
+            {t.startRoutine}
+          </Button>
+        )}
       </CardContent>
     </Card>
   );
@@ -272,9 +301,14 @@ export default function ChatPage() {
     <main className="mx-auto flex h-screen max-w-2xl flex-col bg-gradient-to-b from-emerald-50 to-white">
       <header className="flex items-center justify-between border-b bg-white/70 px-4 py-3 backdrop-blur">
         <h1 className="font-semibold text-emerald-900">{t.title}</h1>
-        <Button variant="outline" size="sm" onClick={newChat}>
-          {t.newChat}
-        </Button>
+        <div className="flex gap-2">
+          <Button asChild variant="outline" size="sm">
+            <a href="/routine">{t.myRoutines}</a>
+          </Button>
+          <Button variant="outline" size="sm" onClick={newChat}>
+            {t.newChat}
+          </Button>
+        </div>
       </header>
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4">

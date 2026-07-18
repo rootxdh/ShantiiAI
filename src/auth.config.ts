@@ -14,6 +14,7 @@ export const authConfig = {
         pathname.startsWith("/dashboard") ||
         pathname.startsWith("/intake") ||
         pathname.startsWith("/chat") ||
+        pathname.startsWith("/routine") ||
         pathname.startsWith("/admin"); // role check happens in admin layout (needs DB)
       if (isProtected) return loggedIn;
 

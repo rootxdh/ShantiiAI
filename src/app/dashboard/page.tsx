@@ -33,6 +33,9 @@ export default async function DashboardPage() {
           <Button asChild className="w-full bg-emerald-700 hover:bg-emerald-800">
             <a href="/chat">Start chatting 🧘</a>
           </Button>
+          <Button asChild variant="outline" className="w-full">
+            <a href="/routine">My routines 🔥</a>
+          </Button>
           <form
             action={async () => {
               "use server";
